@@ -420,7 +420,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
   const text = `🌌 Новая заявка с NebulaTech!\n\n👤 Имя: ${f.name.value}\n📞 Контакт: ${f.phone.value}\n💬 Сообщение: ${f.message.value}`;
   const msg = document.getElementById('form-msg');
   try {
-    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot9081936023:AAGccHuZ7QqXELFzOP6kMhWUrk8cFUxpO5w/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
