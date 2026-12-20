@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NebulaTech — Создание сайтов под ключ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #f0eaff;
+  background: linear-gradient(160deg, #0b0524 0%, #1a0b3d 35%, #241147 65%, #0b0524 100%);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+/* ===== ФОН: ГАЛАКТИКИ, ЗВЁЗДЫ, МЕТЕОРЫ ===== */
+.bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.galaxy {
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  opacity: .55;
+  filter: blur(2px);
+  animation: galaxy-spin 90s linear infinite;
+}
+.galaxy::before, .galaxy::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+}
+.galaxy::before {
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255,225,140,.95) 0%,
+    rgba(255,200,90,.5) 8%,
+    rgba(150,90,255,.35) 22%,
+    rgba(80,40,180,.22) 45%,
+    rgba(40,15,110,.12) 65%,
+    transparent 78%);
+  transform: scaleY(.42) rotate(18deg);
+}
+.galaxy::after {
+  background:
+    radial-gradient(ellipse 50% 18% at 50% 50%, transparent 55%, rgba(200,150,255,.28) 62%, transparent 72%),
+    radial-gradient(ellipse 18% 50% at 50% 50%, transparent 55%, rgba(150,120,255,.22) 62%, transparent 72%),
+    radial-gradient(circle at 50% 50%, rgba(255,240,200,.9) 0%, transparent 10%);
+  transform: scaleY(.42) rotate(-30deg);
+}
+.galaxy.g1 { top: -350px; left: -300px; }
+.galaxy.g2 { bottom: -380px; right: -320px; opacity: .4; animation-duration: 130s; animation-direction: reverse; }
+@keyframes galaxy-spin { to { transform: rotate(360deg); } }
+
+.stars, .stars2 { position: absolute; inset: 0; }
+.stars span, .stars2 span {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+.stars2 span { background: #ffe9a8; animation-duration: 4.5s; }
+@keyframes twinkle { from { opacity: .15; } to { opacity: .95; } }
+
+.meteor {
+  position: absolute;
+  width: 160px; height: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,.9), transparent);
+  border-radius: 2px;
+  opacity: 0;
+  animation: fall 7s linear infinite;
+}
+.meteor.m1 { top: 12%; left: 70%; animation-delay: 2s; }
+.meteor.m2 { top: 5%; left: 30%; animation-delay: 5s; animation-duration: 8s; }
+.meteor.m3 { top: 22%; left: 85%; animation-delay: 9s; animation-duration: 6s; }
+@keyframes fall {
+  0% { transform: translate(0,0) rotate(35deg); opacity: 0; }
+  4% { opacity: 1; }
+  30% { opacity: .9; }
+  60% { transform: translate(-420px, 320px) rotate(35deg); opacity: 0; }
+  100% { transform: translate(-420px, 320px) rotate(35deg); opacity: 0; }
+}
+.glow {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.glow.p1 { width: 420px; height: 420px; background: #7b2ff7; top: 20%; left: 5%; }
+.glow.p2 { width: 380px; height: 380px; background: #d4a017; bottom: 15%; right: 8%; animation-delay: -6s; }
+.glow.p3 { width: 300px; height: 300px; background: #ff6ec7; top: 55%; left: 45%; animation-delay: -12s; }
+@keyframes drift { to { transform: translate(60px, -40px) scale(1.15); } }
+
+/* ===== ШАПКА ===== */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 5%;
+  background: rgba(12,6,35,.55);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.logo { font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; color: #f5d67b; text-decoration: none; }
+.logo span { color: #fff; }
+nav a { color: #d9d2f5; text-decoration: none; margin: 0 14px; font-weight: 600; font-size: .95rem; transition: .3s; }
+nav a:hover { color: #f5d67b; }
+.burger { display: none; font-size: 1.6rem; background: none; border: none; color: #f5d67b; cursor: pointer; }
+
+section { position: relative; z-index: 1; padding: 110px 8% 70px; max-width: 1200px; margin: 0 auto; }
+h2 { font-size: 2.3rem; font-weight: 900; text-align: center; margin-bottom: 12px; }
+h2 em { font-style: normal; background: linear-gradient(90deg, #f5d67b, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { text-align: center; color: #b9b0dd; margin-bottom: 50px; }
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.logo-planet { width: 30px; height: 30px; margin-right: 10px; vertical-align: -9px; }
+.hero-planet { width: 150px; height: 150px; margin-bottom: 4px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 28px rgba(168,85,247,.55)); }
+@keyframes float { 50% { transform: translateY(-14px); } }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.15; margin: 18px 0; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, #f5d67b 20%, #c084fc 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #c9c0ea; max-width: 620px; font-size: 1.1rem; margin-bottom: 34px; }
+.btn {
+  display: inline-block; padding: 16px 42px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: .3s;
+  background: linear-gradient(90deg, #f5d67b, #e0a93e); color: #1a0b3d; box-shadow: 0 8px 30px rgba(245,214,123,.35);
+}
+.btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(245,214,123,.5); }
+.btn.ghost { background: transparent; color: #f5d67b; border: 2px solid rgba(245,214,123,.5); box-shadow: none; }
+.btn.ghost:hover { border-color: #f5d67b; }
+
+/* ===== УСЛУГИ ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px; padding: 34px 26px; transition: .35s;
+}
+.card:hover { transform: translateY(-8px); border-color: rgba(245,214,123,.45); background: rgba(255,255,255,.08); }
+.card .ic { font-size: 2.2rem; margin-bottom: 16px; }
+.card h3 { margin-bottom: 10px; font-size: 1.15rem; }
+.card p { color: #b9b0dd; font-size: .95rem; line-height: 1.6; }
+
+/* ===== ЭТАПЫ ===== */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; counter-reset: step; }
+.step { text-align: center; padding: 28px 16px; position: relative; }
+.step .num {
+  width: 58px; height: 58px; margin: 0 auto 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.3rem; color: #1a0b3d;
+  background: linear-gradient(135deg, #f5d67b, #c084fc);
+}
+.step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.step p { color: #b9b0dd; font-size: .9rem; }
+
+/* ===== ТАРИФЫ ===== */
+.pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+.price-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 22px; padding: 36px 28px; text-align: center; transition: .35s;
+  display: flex; flex-direction: column;
+}
+.price-card:hover { transform: translateY(-8px); }
+.price-card.hit { border-color: rgba(245,214,123,.6); background: rgba(245,214,123,.07); position: relative; }
+.price-card.hit::before {
+  content: 'ХИТ'; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, #f5d67b, #e0a93e); color: #1a0b3d;
+  padding: 5px 20px; border-radius: 20px; font-weight: 800; font-size: .8rem;
+}
+.price-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.price { font-size: 2.1rem; font-weight: 900; color: #f5d67b; margin: 10px 0 20px; }
+.price small { font-size: .85rem; font-weight: 400; color: #b9b0dd; }
+.price-card ul { list-style: none; text-align: left; margin-bottom: 28px; flex: 1; }
+.price-card li { padding: 8px 0; color: #d5cdf0; font-size: .95rem; border-bottom: 1px dashed rgba(255,255,255,.1); }
+.price-card li::before { content: '✦ '; color: #f5d67b; }
+
+/* ===== ФОРМА ===== */
+#order-form { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+#order-form input, #order-form textarea {
+  padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06); color: #fff; font-family: inherit; font-size: 1rem; outline: none; transition: .3s;
+}
+#order-form input:focus, #order-form textarea:focus { border-color: #f5d67b; background: rgba(255,255,255,.09); }
+#order-form textarea { min-height: 120px; resize: vertical; }
+#order-form .btn { border: none; cursor: pointer; font-family: inherit; font-size: 1.05rem; }
+#form-msg { text-align: center; color: #7ef2a8; font-weight: 600; min-height: 22px; }
+
+footer { position: relative; z-index: 1; text-align: center; padding: 40px 8%; color: #8f86b8; border-top: 1px solid rgba(255,255,255,.07); font-size: .9rem; }
+footer b { color: #f5d67b; }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: all .8s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: rgba(12,6,35,.97); padding: 20px; }
+  nav.open { display: flex; }
+  nav a { display: block; padding: 10px 0; }
+  .burger { display: block; }
+  section { padding: 90px 6% 50px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="glow p1"></div>
+  <div class="glow p2"></div>
+  <div class="glow p3"></div>
+  <div class="galaxy g1"></div>
+  <div class="galaxy g2"></div>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="meteor m1"></div>
+  <div class="meteor m2"></div>
+  <div class="meteor m3"></div>
+</div>
+
+<header>
+  <a class="logo" href="#top"><svg class="logo-planet" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="pg1" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#f3d2ff"/>
+        <stop offset="35%" stop-color="#a855f7"/>
+        <stop offset="75%" stop-color="#6b21a8"/>
+        <stop offset="100%" stop-color="#2e1065"/>
+      </radialGradient>
+      <radialGradient id="ph1" cx="50%" cy="50%" r="50%">
+        <stop offset="55%" stop-color="#c084fc" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pr1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#f3e8ff"/>
+        <stop offset="62%" stop-color="#c084fc"/>
+        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="pc1"><rect x="0" y="60" width="120" height="60"/></clipPath>
+      <filter id="pb1" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    </defs>
+    <circle cx="60" cy="60" r="58" fill="url(#ph1)"/>
+    <g transform="rotate(-22 60 60)">
+      <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="#c084fc" stroke-width="9" opacity=".4" filter="url(#pb1)"/>
+      <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="url(#pr1)" stroke-width="4.5" opacity=".55"/>
+      <circle cx="60" cy="60" r="29" fill="url(#pg1)"/>
+      <circle cx="60" cy="60" r="30.5" fill="none" stroke="#e9d5ff" stroke-width="1.2" opacity=".45"/>
+      <g clip-path="url(#pc1)">
+        <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="#c084fc" stroke-width="9" opacity=".55" filter="url(#pb1)"/>
+        <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="url(#pr1)" stroke-width="4.5"/>
+      </g>
+    </g>
+  </svg> Nebula<span>Tech</span></a>
+  <nav id="nav">
+    <a href="#services">Услуги</a>
+    <a href="#process">Этапы</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#contact">Заказать</a>
+  </nav>
+  <button class="burger" id="burger">☰</button>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-planet" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="pg2" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#f3d2ff"/>
+        <stop offset="35%" stop-color="#a855f7"/>
+        <stop offset="75%" stop-color="#6b21a8"/>
+        <stop offset="100%" stop-color="#2e1065"/>
+      </radialGradient>
+      <radialGradient id="ph2" cx="50%" cy="50%" r="50%">
+        <stop offset="55%" stop-color="#c084fc" stop-opacity=".6"/>
+        <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pr2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#f3e8ff"/>
+        <stop offset="62%" stop-color="#c084fc"/>
+        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="pc2"><rect x="0" y="60" width="120" height="60"/></clipPath>
+      <filter id="pb2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    </defs>
+    <circle cx="60" cy="60" r="58" fill="url(#ph2)"/>
+    <g transform="rotate(-22 60 60)">
+      <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="#c084fc" stroke-width="9" opacity=".4" filter="url(#pb2)"/>
+      <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="url(#pr2)" stroke-width="4.5" opacity=".55"/>
+      <circle cx="60" cy="60" r="29" fill="url(#pg2)"/>
+      <circle cx="60" cy="60" r="30.5" fill="none" stroke="#e9d5ff" stroke-width="1.2" opacity=".45"/>
+      <g clip-path="url(#pc2)">
+        <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="#c084fc" stroke-width="9" opacity=".55" filter="url(#pb2)"/>
+        <ellipse cx="60" cy="60" rx="55" ry="15" fill="none" stroke="url(#pr2)" stroke-width="4.5"/>
+      </g>
+    </g>
+  </svg>
+  <h1>Ваш сайт — это <em>вселенная</em> вашего бизнеса</h1>
+  <p>NebulaTech создаёт сайты, которые работают на вас: привлекают клиентов, продают и запоминаются. От простого лендинга до полноценного интернет-магазина.</p>
+  <div>
+    <a href="#contact" class="btn">Заказать сайт</a>
+    <a href="#pricing" class="btn ghost" style="margin-left:12px">Тарифы</a>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Что мы <em>делаем</em></h2>
+  <p class="sub">Полный цикл: от идеи до запуска и поддержки</p>
+  <div class="cards">
+    <div class="card reveal"><div class="ic">🚀</div><h3>Лендинги</h3><p>Одностраничники под ключ для продвижения услуг, товаров и акций. Быстро, красиво, конверсионно.</p></div>
+    <div class="card reveal"><div class="ic">🏬</div><h3>Интернет-магазины</h3><p>Каталог, корзина, приём заказов и оплат. Магазин, который продаёт 24/7.</p></div>
+    <div class="card reveal"><div class="ic">🎨</div><h3>Дизайн и брендинг</h3><p>Уникальный стиль вашего проекта: логотипы, фирменные цвета, аккуратные макеты.</p></div>
+    <div class="card reveal"><div class="ic">⚙️</div><h3>Поддержка и доработки</h3><p>Обновления, правки, подключение домена и хостинга — всегда на связи.</p></div>
+  </div>
+</section>
+
+<section id="process">
+  <h2>Как мы <em>работаем</em></h2>
+  <p class="sub">Пять простых шагов до готового сайта</p>
+  <div class="steps">
+    <div class="step reveal"><div class="num">1</div><h3>Заявка</h3><p>Вы оставляете заявку — мы обсуждаем задачу.</p></div>
+    <div class="step reveal"><div class="num">2</div><h3>Расчёт</h3><p>Подбираем тариф и называем точную цену.</p></div>
+    <div class="step reveal"><div class="num">3</div><h3>Прототип</h3><p>Показываем структуру и первый вид страниц.</p></div>
+    <div class="step reveal"><div class="num">4</div><h3>Вёрстка</h3><p>Собираем сайт и дорабатываем по правкам.</p></div>
+    <div class="step reveal"><div class="num">5</div><h3>Запуск</h3><p>Выкладываем в интернет и передаём вам управление.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Тарифы на <em>создание сайтов</em></h2>
+  <p class="sub">Прозрачные цены без скрытых доплат</p>
+  <div class="pricing">
+    <div class="price-card reveal">
+      <h3>Лендинг</h3>
+      <div class="price">от 15 000 ₽</div>
+      <ul>
+        <li>Одностраничный сайт</li>
+        <li>Адаптация под телефон</li>
+        <li>Форма заявки</li>
+        <li>Срок: 5–7 дней</li>
+      </ul>
+      <a href="#contact" class="btn ghost">Выбрать</a>
+    </div>
+    <div class="price-card hit reveal">
+      <h3>Бизнес</h3>
+      <div class="price">от 40 000 ₽</div>
+      <ul>
+        <li>До 5 страниц</li>
+        <li>Уникальный дизайн</li>
+        <li>Подключение Telegram-уведомлений</li>
+        <li>Домен и хостинг под ключ</li>
+        <li>Срок: 10–14 дней</li>
+      </ul>
+      <a href="#contact" class="btn">Выбрать</a>
+    </div>
+    <div class="price-card reveal">
+      <h3>Магазин</h3>
+      <div class="price">от 70 000 ₽</div>
+      <ul>
+        <li>Каталог и корзина</li>
+        <li>Приём оплат</li>
+        <li>Админ-панель для товаров</li>
+        <li>Обучение работе с сайтом</li>
+        <li>Срок: от 20 дней</li>
+      </ul>
+      <a href="#contact" class="btn ghost">Выбрать</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Оставить <em>заявку</em></h2>
+  <p class="sub">Заполните форму — заявка мгновенно придёт нам в Telegram</p>
+  <form id="order-form">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон или @ник в Telegram" required>
+    <textarea name="message" placeholder="Кратко опишите, какой сайт вам нужен" required></textarea>
+    <button type="submit" class="btn">Отправить заявку 🚀</button>
+    <div id="form-msg"></div>
+  </form>
+</section>
+
+<footer>
+  <p><b>NebulaTech</b> © 2026 — Создание сайтов под ключ</p>
+  <p>Связь: <a href="https://t.me/RSmenager" style="color:#f5d67b">Telegram</a> · Телефон: <a href="tel:+79000000000" style="color:#f5d67b">+7 900 000-00-00</a></p>
+</footer>
+
+<script>
+// ===== Звёзды =====
+(function () {
+  const mk = (box, n) => {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.width = s.style.height = (Math.random() * 2 + 1) + 'px';
+      s.style.animationDelay = Math.random() * 4 + 's';
+      box.appendChild(s);
+    }
+  };
+  mk(document.querySelector('.stars'), 90);
+  mk(document.querySelector('.stars2'), 40);
+})();
+
+// ===== Бургер-меню =====
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+burger.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+// ===== Появление блоков =====
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('on');
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ===== ОТПРАВКА ЗАЯВОК В TELEGRAM =====
+// 1) Получите токен у @BotFather  2) Узнайте свой chat_id у @userinfobot
+// 3) Вставьте их вместо ТВОЙ_ТОКЕН и ТВОЙ_CHAT_ID
+const TG_TOKEN = '9081936023:AAGccHuZ7QqXELFzOP6kMhWUrk8cFUxpO5w';     // например: '7123456789:AAHxxxxxxx...'
+const TG_CHAT_ID = '7880661933'; // например: '123456789'
+
+document.getElementById('order-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const text = `🌌 Новая заявка с NebulaTech!\n\n👤 Имя: ${f.name.value}\n📞 Контакт: ${f.phone.value}\n💬 Сообщение: ${f.message.value}`;
+  const msg = document.getElementById('form-msg');
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      msg.textContent = '✅ Заявка отправлена! Скоро свяжемся с вами.';
+      msg.style.color = '#7ef2a8';
+      f.reset();
+    } else {
+      throw new Error(data.description || 'Ошибка Telegram');
+    }
+  } catch (err) {
+    msg.textContent = '⚠️ Не удалось отправить. Напишите нам напрямую в Telegram.';
+    msg.style.color = '#ffb45e';
+  }
+});
+</script>
+
+</body>
+</html>
