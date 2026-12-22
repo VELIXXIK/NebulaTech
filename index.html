@@ -648,7 +648,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
   try {
     const data = await tgSend(text);
     if (data && data.ok) {
-      msg.textContent = '✅ Заявка отправлена! Скоро свяжемся с вами.';
+      msg.textContent = '✅ Заявка отправлена! Свяжемся с вами в течении часа.';
       msg.style.color = '#7ef2a8';
       f.reset();
       ptypeChips.forEach(c => c.classList.remove('sel'));
