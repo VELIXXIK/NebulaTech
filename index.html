@@ -137,6 +137,50 @@ h2 em { font-style: normal; background: linear-gradient(90deg, #f5d67b, #c084fc)
 .price-card li { padding: 8px 0; color: #d5cdf0; font-size: .95rem; border-bottom: 1px dashed rgba(255,255,255,.1); }
 .price-card li::before { content: '✦ '; color: #f5d67b; }
 
+/* ===== ОТЗЫВЫ (стекло) ===== */
+.review-card {
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 20px; padding: 26px 24px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 8px 32px rgba(0,0,0,.22);
+  animation: pop .35s ease;
+}
+@keyframes pop { from { transform: scale(.94); opacity: 0; } }
+.review-card .rv-stars { color: #f5d67b; font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 12px; }
+.review-card .rv-text { color: #d5cdf0; font-size: .95rem; line-height: 1.6; flex: 1; margin-bottom: 14px; word-break: break-word; white-space: pre-wrap; }
+.review-card .rv-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.review-card .rv-name { font-weight: 700; color: #f5d67b; font-size: .95rem; }
+.review-card .rv-date { color: #8f86b8; font-size: .78rem; }
+.review-form {
+  max-width: 560px; margin: 30px auto 0; display: flex; flex-direction: column; gap: 16px;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px; padding: 28px 26px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+.review-form input, .review-form textarea {
+  padding: 14px 18px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08);
+  color: #fff; font-family: inherit; font-size: 1rem; outline: none; transition: .3s;
+}
+.review-form input:focus, .review-form textarea:focus {
+  border-color: rgba(245,214,123,.7);
+  background: rgba(255,255,255,.13);
+}
+.review-form textarea { min-height: 90px; resize: vertical; }
+.review-form .btn { border: none; cursor: pointer; font-family: inherit; font-size: 1.02rem; }
+.stars-row { display: flex; justify-content: center; gap: 6px; font-size: 1.8rem; cursor: pointer; user-select: none; }
+.stars-row span { color: rgba(255,255,255,.25); transition: .15s; }
+.stars-row span.on { color: #f5d67b; text-shadow: 0 0 14px rgba(245,214,123,.5); }
+#review-msg { text-align: center; font-weight: 600; min-height: 20px; font-size: .95rem; }
+#reviews-empty { margin-bottom: 24px; }
+
 /* ===== ФОРМА (стекло) ===== */
 #order-form { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 #order-form input, #order-form textarea {
@@ -161,6 +205,38 @@ footer b { color: #f5d67b; }
 
 .reveal { opacity: 0; transform: translateY(30px); transition: all .8s ease; }
 .reveal.on { opacity: 1; transform: none; }
+
+/* ===== Политика конфиденциальности ===== */
+#privacy-modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(4,2,16,.65);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 20px;
+}
+#privacy-modal.open { display: flex; }
+.privacy-box {
+  position: relative; width: 100%; max-width: 640px; max-height: 80vh;
+  display: flex; flex-direction: column;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 24px; padding: 34px 30px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 16px 60px rgba(0,0,0,.45);
+  animation: pop .35s ease;
+}
+.privacy-box h3 { font-size: 1.3rem; margin-bottom: 18px; color: #f5d67b; }
+.privacy-text { overflow-y: auto; padding-right: 8px; }
+.privacy-text p { color: #d5cdf0; font-size: .92rem; line-height: 1.65; margin-bottom: 12px; }
+.privacy-text a { color: #f5d67b; }
+.privacy-close {
+  position: absolute; top: 14px; right: 16px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; width: 34px; height: 34px; border-radius: 50%;
+  font-size: .95rem; cursor: pointer; transition: .3s;
+}
+.privacy-close:hover { background: rgba(245,214,123,.25); border-color: #f5d67b; }
 
 @media (max-width: 720px) {
   nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: rgba(12,6,35,.97); padding: 20px; }
@@ -225,6 +301,7 @@ footer b { color: #f5d67b; }
     <a href="#services">Услуги</a>
     <a href="#process">Этапы</a>
     <a href="#pricing">Тарифы</a>
+    <a href="#reviews">Отзывы</a>
     <a href="#contact">Заказать</a>
   </nav>
   <button class="burger" id="burger">☰</button>
@@ -337,6 +414,22 @@ footer b { color: #f5d67b; }
   </div>
 </section>
 
+<section id="reviews">
+  <h2>Отзывы <em>клиентов</em></h2>
+  <p class="sub">Реальные отзывы посетителей сайта — оставьте и свой</p>
+  <div id="reviews-empty" class="sub">Пока отзывов нет — станьте первым 💬</div>
+  <div class="cards" id="reviews-grid"></div>
+  <form id="review-form" class="review-form">
+    <input type="text" name="name" placeholder="Ваше имя" maxlength="30" required>
+    <div class="stars-row" id="rv-stars">
+      <span data-v="1">★</span><span data-v="2" class="on">★</span><span data-v="3" class="on">★</span><span data-v="4" class="on">★</span><span data-v="5" class="on">★</span>
+    </div>
+    <textarea name="text" placeholder="Расскажите о работе с нами" maxlength="300" required></textarea>
+    <button type="submit" class="btn">Оставить отзыв ⭐</button>
+    <div id="review-msg"></div>
+  </form>
+</section>
+
 <section id="contact">
   <h2>Оставить <em>заявку</em></h2>
   <p class="sub">Заполните форму — заявка мгновенно придёт нам в Telegram</p>
@@ -351,8 +444,30 @@ footer b { color: #f5d67b; }
 
 <footer>
   <p><b>NebulaTech</b> © 2026 — Создание сайтов под ключ</p>
-  <p>Связь: <a href="https://t.me/RSmenager" style="color:#f5d67b">Telegram</a>
+  <p>
+    <a href="#" id="privacy-link" style="color:#b9b0dd">Политика конфиденциальности</a> ·
+    Связь: <a href="https://t.me/RSmenager" style="color:#f5d67b">Telegram</a>
+  </p>
 </footer>
+
+<!-- ===== МОДАЛКА: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ===== -->
+<div id="privacy-modal">
+  <div class="privacy-box">
+    <button class="privacy-close" id="privacy-close">✕</button>
+    <h3>Политика конфиденциальности</h3>
+    <div class="privacy-text">
+      <p><b>1. Общие положения.</b> Настоящая политика определяет порядок обработки персональных данных пользователей сайта NebulaTech (далее — «Сайт»). Отправляя заявку через форму на Сайте, вы даёте согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+      <p><b>2. Какие данные собираются.</b> При заполнении формы заявки мы получаем: имя, контактные данные (телефон или ник в Telegram) и текст вашего сообщения. При оставлении отзыва — имя, оценка и текст отзыва. Иные данные (cookies, IP-адрес, данные браузера) могут обрабатываться в обезличенном виде для корректной работы Сайта.</p>
+      <p><b>3. Цели обработки.</b> Данные используются исключительно для связи с вами, обсуждения задачи, расчёта стоимости и выполнения заказа, а также для публикации отзывов на Сайте.</p>
+      <p><b>4. Передача третьим лицам.</b> Заявки и отзывы передаются только через мессенджер Telegram для внутренней обработки командой NebulaTech. Мы не продаём, не публикуем и не передаём ваши данные третьим лицам в иных целях.</p>
+      <p><b>5. Хранение и защита.</b> Данные хранятся до достижения целей обработки либо до момента вашего отзыва согласия. Мы принимаем разумные организационные и технические меры для защиты данных от несанкционированного доступа.</p>
+      <p><b>6. Ваши права.</b> Вы вправе запросить сведения о своих данных, потребовать их уточнения, удаления или отозвать согласие на обработку, написав нам в Telegram: <a href="https://t.me/RSmenager">@RSmenager</a>. Отзыв согласия не влияет на законность обработки, выполненной до его получения.</p>
+      <p><b>7. Изменения политики.</b> Мы можем обновлять политику — актуальная версия всегда доступна на этой странице.</p>
+      <p><b>8. Контакты.</b> По всем вопросам обработки персональных данных: Telegram — <a href="https://t.me/RSmenager">@RSmenager</a>.</p>
+      <p style="opacity:.6">Редакция от 22.12.2026</p>
+    </div>
+  </div>
+</div>
 
 <script>
 // ===== Бургер-меню =====
@@ -386,6 +501,15 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 })();
 
+// ===== Политика конфиденциальности =====
+const pm = document.getElementById('privacy-modal');
+document.getElementById('privacy-link').addEventListener('click', e => {
+  e.preventDefault(); pm.classList.add('open');
+});
+document.getElementById('privacy-close').addEventListener('click', () => pm.classList.remove('open'));
+pm.addEventListener('click', e => { if (e.target === pm) pm.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') pm.classList.remove('open'); });
+
 // ===== ОТПРАВКА ЗАЯВОК В TELEGRAM =====
 const TG_TOKEN = '9081936023:AAGccHuZ7QqXELFzOP6kMhWUrk8cFUxpO5w';
 const TG_CHAT_ID = '7880661933';
@@ -397,7 +521,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
   const text = `🌌 Новая заявка с NebulaTech!\n\n👤 Имя: ${fd.get('name')}\n📞 Контакт: ${fd.get('phone')}\n💬 Сообщение: ${fd.get('message')}`;
   const msg = document.getElementById('form-msg');
   try {
-    const res = await fetch(`https://api.telegram.org/bot9081936023:AAGccHuZ7QqXELFzOP6kMhWUrk8cFUxpO5w/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
@@ -415,6 +539,106 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
     msg.style.color = '#ffb45e';
   }
 });
+
+// ===== ОТЗЫВЫ КЛИЕНТОВ =====
+// Отзыв отправляется боту в Telegram с префиксом REVIEW| —
+// все посетители сайта подтягивают отзывы оттуда и видят их у себя.
+const escHtml = s => s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+const grid = document.getElementById('reviews-grid');
+const emptyBox = document.getElementById('reviews-empty');
+const seenMsgs = new Set();
+
+function starsHtml(n) {
+  let out = '';
+  for (let i = 1; i <= 5; i++) out += i <= n ? '★' : '☆';
+  return out;
+}
+
+function addReviewCard(name, rating, text, dateStr) {
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML =
+    '<div class="rv-stars">' + starsHtml(rating) + '</div>' +
+    '<div class="rv-text">' + escHtml(text) + '</div>' +
+    '<div class="rv-footer"><span class="rv-name">' + escHtml(name) + '</span>' +
+    '<span class="rv-date">' + escHtml(dateStr) + '</span></div>';
+  grid.appendChild(card);
+  emptyBox.style.display = 'none';
+}
+
+function toggleEmpty() {
+  emptyBox.style.display = grid.children.length ? 'none' : '';
+}
+
+// Выбор звёзд в форме
+let rating = 5;
+const starsRow = document.getElementById('rv-stars');
+starsRow.querySelectorAll('span').forEach(st => {
+  st.addEventListener('click', () => {
+    rating = +st.dataset.v;
+    starsRow.querySelectorAll('span').forEach(s => s.classList.toggle('on', +s.dataset.v <= rating));
+  });
+});
+
+// Отправка отзыва
+document.getElementById('review-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const fd = new FormData(f);
+  const name = fd.get('name').trim();
+  const text = fd.get('text').trim();
+  const msg = document.getElementById('review-msg');
+  if (!name || !text) return;
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TG_CHAT_ID,
+        text: `REVIEW|${rating}|${name}|${text}`
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.description || 'Ошибка Telegram');
+    const now = new Date();
+    addReviewCard(name, rating, text, now.toLocaleDateString('ru-RU'));
+    toggleEmpty();
+    msg.textContent = '✅ Спасибо! Отзыв опубликован.';
+    msg.style.color = '#7ef2a8';
+    f.reset();
+    rating = 5;
+    starsRow.querySelectorAll('span').forEach(s => s.classList.toggle('on', +s.dataset.v <= 5));
+  } catch (err) {
+    msg.textContent = '⚠️ Не удалось отправить. Попробуйте позже.';
+    msg.style.color = '#ffb45e';
+  }
+});
+
+// Подгрузка отзывов из Telegram (видны всем посетителям)
+async function loadReviews() {
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/getUpdates`);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.result)) return;
+    data.result.forEach(u => {
+      const m = u.message;
+      if (!m || !m.text || seenMsgs.has(m.message_id)) return;
+      seenMsgs.add(m.message_id);
+      if (!m.text.startsWith('REVIEW|')) return;
+      const parts = m.text.split('|');
+      if (parts.length < 4) return;
+      const rv = +parts[1] || 5;
+      const name = parts[2].slice(0, 30);
+      const text = parts.slice(3).join('|').slice(0, 300);
+      const d = new Date((m.date || 0) * 1000);
+      addReviewCard(name, rv, text, d.toLocaleDateString('ru-RU'));
+    });
+    toggleEmpty();
+  } catch (err) { /* тихо: покажется запасной текст */ }
+}
+loadReviews();
+setInterval(loadReviews, 60000);
 </script>
 
 <script type="module">
@@ -966,4 +1190,3 @@ function initPlanets(THREE) {
 
 </body>
 </html>
-
