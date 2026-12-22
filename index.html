@@ -210,6 +210,42 @@ h2 em { font-style: normal; background: linear-gradient(90deg, #f5d67b, #c084fc)
 #order-form .btn, .review-form .btn { border: none; cursor: pointer; font-family: inherit; font-size: 1.05rem; }
 #form-msg, #review-msg { text-align: center; color: #7ef2a8; font-weight: 600; min-height: 22px; }
 
+/* ===== ВЫБОР ТИПА ЗАЯВКИ (стеклянные карточки) ===== */
+.ptype-group {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+@media (min-width: 560px) { .ptype-group { grid-template-columns: repeat(4, 1fr); } }
+.ptype-chip {
+  position: relative; cursor: pointer; user-select: none;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 18px 10px; text-align: center;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+  transition: .3s;
+  color: #d9d2f5; font-weight: 600; font-size: .88rem; line-height: 1.3;
+}
+.ptype-chip .chip-ic { font-size: 1.7rem; filter: grayscale(.3); transition: .3s; }
+.ptype-chip:hover {
+  background: rgba(255,255,255,.13);
+  border-color: rgba(255,255,255,.32);
+  transform: translateY(-3px);
+}
+.ptype-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.ptype-chip.sel, .ptype-chip:has(input:checked) {
+  background: rgba(245,214,123,.12);
+  border-color: rgba(245,214,123,.65);
+  color: #f5d67b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 0 28px rgba(245,214,123,.18);
+}
+.ptype-chip.sel .chip-ic, .ptype-chip:has(input:checked) .chip-ic {
+  filter: none; transform: scale(1.12);
+  text-shadow: 0 0 14px rgba(245,214,123,.55);
+}
+
 footer { position: relative; z-index: 1; text-align: center; padding: 40px 8%; color: #8f86b8; border-top: 1px solid rgba(255,255,255,.07); font-size: .9rem; }
 footer b { color: #f5d67b; }
 
@@ -452,6 +488,28 @@ footer b { color: #f5d67b; }
   <h2>Оставить <em>заявку</em></h2>
   <p class="sub">Заполните форму — заявка мгновенно придёт нам в Telegram</p>
   <form id="order-form">
+    <div class="ptype-group" role="radiogroup" aria-label="Что вам нужно">
+      <label class="ptype-chip">
+        <input type="radio" name="ptype" value="Сайт" required>
+        <span class="chip-ic">🌐</span>
+        <span>Сайт</span>
+      </label>
+      <label class="ptype-chip">
+        <input type="radio" name="ptype" value="Telegram-бот">
+        <span class="chip-ic">🤖</span>
+        <span>Telegram-бот</span>
+      </label>
+      <label class="ptype-chip">
+        <input type="radio" name="ptype" value="Сайт + бот">
+        <span class="chip-ic">🔗</span>
+        <span>Сайт + бот</span>
+      </label>
+      <label class="ptype-chip">
+        <input type="radio" name="ptype" value="Другое / консультация">
+        <span class="chip-ic">💬</span>
+        <span>Другое / консультация</span>
+      </label>
+    </div>
     <input type="text" name="name" placeholder="Ваше имя" required>
     <input type="tel" name="phone" placeholder="Телефон или @ник в Telegram" required>
     <textarea name="message" placeholder="Кратко опишите, какой сайт вам нужен" required></textarea>
@@ -570,12 +628,22 @@ document.getElementById('privacy-close').addEventListener('click', () => pm.clas
 pm.addEventListener('click', e => { if (e.target === pm) pm.classList.remove('open'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') pm.classList.remove('open'); });
 
+// ===== Выбор типа заявки: стеклянные карточки =====
+const ptypeChips = document.querySelectorAll('.ptype-chip');
+ptypeChips.forEach(chip => {
+  chip.querySelector('input').addEventListener('change', () => {
+    ptypeChips.forEach(c => c.classList.remove('sel'));
+    chip.classList.add('sel');
+  });
+});
+
 // ===== ОТПРАВКА ЗАЯВОК В TELEGRAM =====
 document.getElementById('order-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target;
   const fd = new FormData(f);
-  const text = `🌌 Новая заявка с NebulaTech!\n\n👤 Имя: ${fd.get('name')}\n📞 Контакт: ${fd.get('phone')}\n💬 Сообщение: ${fd.get('message')}`;
+  const ptype = fd.get('ptype') || 'Не указано';
+  const text = `🌌 Новая заявка с NebulaTech!\n\n📦 Тип: ${ptype}\n👤 Имя: ${fd.get('name')}\n📞 Контакт: ${fd.get('phone')}\n💬 Сообщение: ${fd.get('message')}`;
   const msg = document.getElementById('form-msg');
   try {
     const data = await tgSend(text);
@@ -583,6 +651,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
       msg.textContent = '✅ Заявка отправлена! Скоро свяжемся с вами.';
       msg.style.color = '#7ef2a8';
       f.reset();
+      ptypeChips.forEach(c => c.classList.remove('sel'));
     } else {
       throw new Error((data && data.description) || 'Ошибка Telegram');
     }
