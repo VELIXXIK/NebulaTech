@@ -16,7 +16,7 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
 }
-/* ===== 3D-КОСМОС ===== */
+/* ===== ФОН ===== */
 #space { position: fixed; inset: 0; z-index: 0; display: block; }
 .bg-fallback { position: fixed; inset: 0; z-index: -1; background: linear-gradient(160deg, #0b0524 0%, #1a0b3d 35%, #241147 65%, #0b0524 100%); }
 .vignette {
@@ -344,8 +344,8 @@ footer b { color: #f5d67b; }
     <a href="#services">Услуги</a>
     <a href="#process">Этапы</a>
     <a href="#pricing">Тарифы</a>
-    <a href="#reviews">Отзывы</a>
     <a href="#contact">Заказать</a>
+    <a href="#reviews">Отзывы</a>
   </nav>
   <button class="burger" id="burger">☰</button>
 </header>
@@ -464,26 +464,6 @@ footer b { color: #f5d67b; }
   </div>
 </section>
 
-<section id="reviews">
-  <h2>Отзывы <em>клиентов</em></h2>
-  <p class="sub">Реальные отзывы посетителей — оставьте свой</p>
-  <div id="reviews-empty">Пока отзывов нет — станьте первым 💬</div>
-  <div class="reviews-grid" id="reviews-grid"></div>
-  <form id="review-form" class="review-form">
-    <input type="text" name="rname" placeholder="Ваше имя" maxlength="40" required>
-    <div class="stars" id="stars" aria-label="Оценка">
-      <span class="star" data-v="1">★</span>
-      <span class="star" data-v="2">★</span>
-      <span class="star" data-v="3">★</span>
-      <span class="star" data-v="4">★</span>
-      <span class="star" data-v="5">★</span>
-    </div>
-    <textarea name="rtext" maxlength="300" placeholder="Ваш отзыв (до 300 символов)" required></textarea>
-    <button type="submit" class="btn">Оставить отзыв ✦</button>
-    <div id="review-msg"></div>
-  </form>
-</section>
-
 <section id="contact">
   <h2>Оставить <em>заявку</em></h2>
   <p class="sub">Заполните форму — заявка мгновенно придёт нам в Telegram</p>
@@ -515,6 +495,26 @@ footer b { color: #f5d67b; }
     <textarea name="message" placeholder="Кратко опишите, какой сайт вам нужен" required></textarea>
     <button type="submit" class="btn">Отправить заявку 🚀</button>
     <div id="form-msg"></div>
+  </form>
+</section>
+
+<section id="reviews">
+  <h2>Отзывы <em>клиентов</em></h2>
+  <p class="sub">Реальные отзывы посетителей — оставьте свой</p>
+  <div id="reviews-empty">Пока отзывов нет — станьте первым 💬</div>
+  <div class="reviews-grid" id="reviews-grid"></div>
+  <form id="review-form" class="review-form">
+    <input type="text" name="rname" placeholder="Ваше имя" maxlength="40" required>
+    <div class="stars" id="stars" aria-label="Оценка">
+      <span class="star" data-v="1">★</span>
+      <span class="star" data-v="2">★</span>
+      <span class="star" data-v="3">★</span>
+      <span class="star" data-v="4">★</span>
+      <span class="star" data-v="5">★</span>
+    </div>
+    <textarea name="rtext" maxlength="300" placeholder="Ваш отзыв (до 300 символов)" required></textarea>
+    <button type="submit" class="btn">Оставить отзыв ✦</button>
+    <div id="review-msg"></div>
   </form>
 </section>
 
@@ -582,7 +582,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 (function () {
   const hero = document.getElementById('top');
   const sub = document.getElementById('hero-sub');
-  // Разбиваем абзац на слова с задержками
   const words = sub.textContent.trim().split(/\s+/);
   sub.textContent = '';
   const START = 1.15, STEP = 0.045;
@@ -648,7 +647,7 @@ document.getElementById('order-form').addEventListener('submit', async (e) => {
   try {
     const data = await tgSend(text);
     if (data && data.ok) {
-      msg.textContent = '✅ Заявка отправлена! Свяжемся с вами в течении часа.';
+      msg.textContent = '✅ Заявка отправлена! Скоро свяжемся с вами.';
       msg.style.color = '#7ef2a8';
       f.reset();
       ptypeChips.forEach(c => c.classList.remove('sel'));
@@ -779,19 +778,19 @@ document.getElementById('review-form').addEventListener('submit', async (e) => {
   }
 })();
 
-/* ================= 3D-ФОН: ГАЛАКТИКА ================= */
+/* ================= 3D-ФОН: РЕАЛЬНЫЙ МЛЕЧНЫЙ ПУТЬ ================= */
 function initSpace(THREE) {
   const canvas = document.getElementById('space');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(innerWidth, innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x04020d, 1);
+  renderer.toneMappingExposure = 1.2;
+  renderer.setClearColor(0x020109, 1);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x060318, 0.0045);
-  const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 4000);
+  const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 8000);
+  camera.position.set(0, 0, 0);
 
   /* --- процедурные текстуры --- */
   function makeTex(size, draw) {
@@ -829,6 +828,17 @@ function initSpace(THREE) {
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
   });
+  const dustTex = makeTex(256, (ctx, s) => {
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * s, y = Math.random() * s, r = 20 + Math.random() * 70;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      const a = 0.05 + Math.random() * 0.1;
+      g.addColorStop(0, 'rgba(3,2,10,' + a + ')');
+      g.addColorStop(1, 'rgba(3,2,10,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  });
   const streakTex = makeTex(256, (ctx, s) => {
     for (let i = 0; i < 3; i++) {
       const g = ctx.createLinearGradient(0, 0, s, 0);
@@ -841,103 +851,18 @@ function initSpace(THREE) {
     }
   });
 
-  /* --- галактика --- */
+  /* --- система координат галактики --- */
+  const sky = new THREE.Group();
+  scene.add(sky);
+
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-  const galaxyTilt = new THREE.Group();
-  galaxyTilt.rotation.set(-0.55, 0, 0.3);
-  scene.add(galaxyTilt);
-  const galaxy = new THREE.Group();
-  galaxyTilt.add(galaxy);
 
-  const R = 55, ARMS = 5, SPIN = 0.11;
-  const cIn = new THREE.Color('#ffd9a0'), cMid = new THREE.Color('#c084fc'), cOut = new THREE.Color('#3b2a86');
-  const cHot = new THREE.Color('#ffe9c9');
+  // nrm — нормаль галактической плоскости, u1 — направление на центр галактики (Стрелец)
+  const nrm = new THREE.Vector3(0.25, 0.9, 0.35).normalize();
+  const u1 = new THREE.Vector3(-0.55, 0.18, -0.6);
+  u1.addScaledVector(nrm, -u1.dot(nrm)).normalize();
+  const u2 = new THREE.Vector3().crossVectors(nrm, u1).normalize();
 
-  function galaxyPoint(out) {
-    const r = Math.pow(Math.random(), 0.6) * R;
-    const branch = (out.i % ARMS) / ARMS * Math.PI * 2;
-    const a = branch + r * SPIN;
-    const spread = 0.38 * (r / R + 0.2);
-    out.x = Math.cos(a) * r + gauss() * spread * 3;
-    out.y = gauss() * (2.4 - (r / R) * 1.7);
-    out.z = Math.sin(a) * r + gauss() * spread * 3;
-    const t = r / R;
-    let c;
-    if (t < 0.3) c = cIn.clone().lerp(cMid, t / 0.3);
-    else c = cMid.clone().lerp(cOut, (t - 0.3) / 0.7);
-    return c.multiplyScalar(0.35 + Math.random() * 0.65);
-  }
-
-  function buildPoints(n, size, opacity, brighten) {
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-    const p = { i: 0, x: 0, y: 0, z: 0 };
-    for (let i = 0; i < n; i++) {
-      p.i = i;
-      const c = galaxyPoint(p);
-      pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
-      col[i * 3] = c.r * brighten; col[i * 3 + 1] = c.g * brighten; col[i * 3 + 2] = c.b * brighten;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    return new THREE.Points(geo, new THREE.PointsMaterial({
-      size, sizeAttenuation: true, map: starTex, transparent: true, opacity,
-      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-  }
-
-  galaxy.add(buildPoints(42000, 0.55, 0.85, 1));
-  galaxy.add(buildPoints(1400, 1.7, 1, 1.6));
-
-  // Балдж
-  {
-    const n = 9000;
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const x = gauss() * 4.5, y = gauss() * 2.4, z = gauss() * 4.5;
-      const d = Math.sqrt(x * x + y * y + z * z);
-      pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-      const c = cHot.clone().lerp(cIn, Math.min(d / 8, 1)).multiplyScalar(0.5 + Math.random() * 0.5);
-      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    galaxy.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.5, sizeAttenuation: true, map: starTex, transparent: true, opacity: 0.9,
-      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
-    })));
-  }
-
-  // Свечение ядра
-  const core1 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffe2b0, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-  core1.scale.set(26, 26, 1);
-  const core2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x8b5cf6, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
-  core2.scale.set(70, 70, 1);
-  galaxy.add(core1, core2);
-
-  // Гало
-  const halo = new THREE.Group();
-  galaxyTilt.add(halo);
-  {
-    const n = 1200;
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const v = new THREE.Vector3().randomDirection().multiplyScalar(40 + Math.random() * 70);
-      pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
-      const c = new THREE.Color('#9db4ff').lerp(cHot, Math.random()).multiplyScalar(0.15 + Math.random() * 0.25);
-      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    halo.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.7, sizeAttenuation: true, map: starTex, transparent: true, opacity: 0.8,
-      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
-    })));
-  }
-
-  /* --- дальний космос --- */
   const palette = [
     ['#9db4ff', 0.22], ['#cad8ff', 0.28], ['#f8f7ff', 0.28],
     ['#fff4e8', 0.12], ['#ffd2a1', 0.07], ['#ffb08a', 0.03]
@@ -947,100 +872,151 @@ function initSpace(THREE) {
     for (const [hex, w] of palette) { acc += w; if (x <= acc) return new THREE.Color(hex); }
     return new THREE.Color('#f8f7ff');
   }
+  const warm = new THREE.Color('#ffd9a0');
 
-  const bgGroup = new THREE.Group();
-  scene.add(bgGroup);
-
-  {
-    const n = 3600;
+  function buildLayer(n, o) {
     const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      const v = new THREE.Vector3().randomDirection().multiplyScalar(500 + Math.random() * 900);
+      let dir;
+      if (Math.random() < o.band) {
+        // 35% звёзд сгущаются к центру галактики
+        const a = Math.random() < 0.35 ? gauss() * 0.28 : Math.random() * Math.PI * 2;
+        dir = u1.clone().multiplyScalar(Math.cos(a))
+          .addScaledVector(u2, Math.sin(a))
+          .addScaledVector(nrm, gauss() * o.spread)
+          .normalize();
+      } else {
+        dir = new THREE.Vector3().randomDirection();
+      }
+      const v = dir.multiplyScalar(o.rMin + Math.random() * (o.rMax - o.rMin));
       pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
-      const c = starColor().multiplyScalar(0.4 + Math.pow(Math.random(), 2.5) * 0.8);
+      let c = starColor();
+      if (Math.random() < 0.45) c = c.clone().lerp(warm, Math.random() * 0.55);
+      c.multiplyScalar(o.bright * (0.22 + Math.pow(Math.random(), 2.2) * 0.78));
       col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    bgGroup.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 1.7, sizeAttenuation: false, map: starTex, transparent: true, opacity: 0.95,
-      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
-    })));
-  }
-
-  // Полоса Млечного Пути
-  {
-    const n = 3000;
-    const nrm = new THREE.Vector3(0.35, 0.9, 0.22).normalize();
-    const u1 = new THREE.Vector3(1, 0, 0).cross(nrm).normalize();
-    const u2 = new THREE.Vector3().crossVectors(nrm, u1).normalize();
-    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const dir = u1.clone().multiplyScalar(Math.cos(ang) * gauss() * 0.22)
-        .add(u2.clone().multiplyScalar(Math.sin(ang) * gauss() * 0.22))
-        .add(nrm.clone().multiplyScalar(gauss() * 0.16)).normalize();
-      const v = dir.multiplyScalar(600 + Math.random() * 700);
-      pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
-      const c = starColor().lerp(cMid, Math.random() * 0.35).multiplyScalar(0.1 + Math.pow(Math.random(), 2) * 0.5);
-      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    bgGroup.add(new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 1.9, sizeAttenuation: false, map: starTex, transparent: true, opacity: 0.8,
-      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
-    })));
-  }
-
-  // Яркие светящиеся звёзды (компенсация bloom)
-  for (let i = 0; i < 80; i++) {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: glowTex, color: starColor(), transparent: true,
-      opacity: 0.25 + Math.random() * 0.5,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+    const p = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: o.size, sizeAttenuation: false, map: starTex, transparent: true,
+      opacity: o.opacity, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false
     }));
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(450 + Math.random() * 600);
-    s.position.copy(v);
-    const sc = 6 + Math.random() * 22;
-    s.scale.set(sc, sc, 1);
-    bgGroup.add(s);
+    p.renderOrder = 1;
+    sky.add(p);
   }
 
-  // Туманности
-  const nebGroup = new THREE.Group();
-  scene.add(nebGroup);
-  const nebColors = [0x8b5cf6, 0xf5d67b, 0xff6ec7, 0x4c6ef5, 0xc084fc];
-  function addNebula(posv, scale, color, opacity, fog) {
+  /* 4 слоя звёзд: общее небо + три слоя плотной полосы */
+  buildLayer(4200, { band: 0.22, spread: 0.5,  rMin: 2300, rMax: 3200, size: 1.4,  opacity: 0.85, bright: 0.8 });
+  buildLayer(9000, { band: 0.72, spread: 0.09, rMin: 1950, rMax: 2600, size: 1.6,  opacity: 0.95, bright: 0.9 });
+  buildLayer(7000, { band: 0.85, spread: 0.05, rMin: 1950, rMax: 2400, size: 1.05, opacity: 0.8,  bright: 0.7 });
+  buildLayer(2600, { band: 0.9,  spread: 0.03, rMin: 1950, rMax: 2200, size: 2.2,  opacity: 0.9,  bright: 1.15 });
+
+  /* --- сплошное свечение полосы (свет неразрешённых звёзд) --- */
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    const dir = u1.clone().multiplyScalar(Math.cos(a)).addScaledVector(u2, Math.sin(a));
+    const near = Math.pow(Math.abs(Math.cos(a)), 1.4);
+    const c = new THREE.Color('#c9b6ff').lerp(new THREE.Color('#ffe3b3'), near);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: cloudTex, color, transparent: true, opacity,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog,
+      map: glowTex, color: c, transparent: true,
+      opacity: 0.045 + near * 0.1,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    s.position.copy(dir).multiplyScalar(2100);
+    const sc = 260 + Math.random() * 160 + near * 320;
+    s.scale.set(sc, sc * 0.7, 1);
+    s.renderOrder = 2;
+    sky.add(s);
+  }
+
+  /* --- светящиеся туманности вдоль полосы --- */
+  const spinners = [];
+  const nebColors = [0x8b5cf6, 0xff6ec7, 0x4c6ef5, 0xc084fc, 0xf5d67b, 0x6366f1];
+  for (let i = 0; i < 26; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const dir = u1.clone().multiplyScalar(Math.cos(a)).addScaledVector(u2, Math.sin(a)).addScaledVector(nrm, gauss() * 0.08).normalize();
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: cloudTex, color: nebColors[i % nebColors.length], transparent: true,
+      opacity: 0.05 + Math.random() * 0.06,
+      blending: THREE.AdditiveBlending, depthWrite: false,
       rotation: Math.random() * Math.PI * 2
     }));
-    s.position.copy(posv);
-    s.scale.set(scale, scale, 1);
-    s.userData.spin = (Math.random() - 0.5) * 0.02;
-    nebGroup.add(s);
-  }
-  for (let i = 0; i < 7; i++) {
-    const v = new THREE.Vector3().randomDirection();
-    v.y *= 0.35; v.normalize().multiplyScalar(700 + Math.random() * 400);
-    addNebula(v, 350 + Math.random() * 350, nebColors[i % nebColors.length], 0.07 + Math.random() * 0.07, false);
-  }
-  for (let i = 0; i < 8; i++) {
-    const r = 18 + Math.random() * 55, a = Math.random() * Math.PI * 2;
-    const v = new THREE.Vector3(Math.cos(a) * r, gauss() * 4, Math.sin(a) * r).applyEuler(galaxyTilt.rotation);
-    addNebula(v, 22 + Math.random() * 30, nebColors[(i + 2) % nebColors.length], 0.08 + Math.random() * 0.1, true);
+    s.position.copy(dir).multiplyScalar(2000 + Math.random() * 200);
+    const sc = 180 + Math.random() * 320;
+    s.scale.set(sc, sc * 0.6, 1);
+    s.renderOrder = 3;
+    s.userData.spin = (Math.random() - 0.5) * 0.01;
+    sky.add(s); spinners.push(s);
   }
 
-  /* --- 3D-метеоры --- */
+  /* --- тёмные пылевые дорожки (Great Rift) поверх звёзд --- */
+  for (let i = 0; i < 70; i++) {
+    const a = Math.random() < 0.6 ? gauss() * 0.8 : Math.random() * Math.PI * 2;
+    const clusterDir = u1.clone().multiplyScalar(Math.cos(a)).addScaledVector(u2, Math.sin(a)).addScaledVector(nrm, gauss() * 0.035).normalize();
+    const cnt = 3 + Math.floor(Math.random() * 4);
+    for (let j = 0; j < cnt; j++) {
+      const dir = clusterDir.clone().addScaledVector(u2, gauss() * 0.03).addScaledVector(nrm, gauss() * 0.025).normalize();
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: dustTex, color: 0x040210, transparent: true,
+        opacity: 0.32 + Math.random() * 0.3,
+        blending: THREE.NormalBlending, depthWrite: false,
+        rotation: Math.random() * Math.PI * 2
+      }));
+      s.position.copy(dir).multiplyScalar(1860 + Math.random() * 140);
+      const sc = 120 + Math.random() * 260;
+      s.scale.set(sc, sc * 0.55, 1);
+      s.renderOrder = 5;
+      s.userData.spin = (Math.random() - 0.5) * 0.006;
+      sky.add(s); spinners.push(s);
+    }
+  }
+
+  /* --- ядро галактики (направление Стрельца) --- */
+  [
+    { c: 0xfff1cf, o: 0.5,  sc: 520 },
+    { c: 0xffd9a0, o: 0.32, sc: 900 },
+    { c: 0xb892f5, o: 0.2,  sc: 1500 }
+  ].forEach(k => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: k.c, transparent: true, opacity: k.o,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    s.position.copy(u1).multiplyScalar(2150);
+    s.scale.set(k.sc, k.sc * 0.75, 1);
+    s.renderOrder = 6;
+    sky.add(s);
+  });
+
+  /* --- яркие мерцающие звёзды --- */
+  const twinkles = [];
+  for (let i = 0; i < 130; i++) {
+    let dir;
+    if (Math.random() < 0.5) {
+      const a = Math.random() * Math.PI * 2;
+      dir = u1.clone().multiplyScalar(Math.cos(a)).addScaledVector(u2, Math.sin(a)).addScaledVector(nrm, gauss() * 0.06).normalize();
+    } else {
+      dir = new THREE.Vector3().randomDirection();
+    }
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: starColor(), transparent: true,
+      opacity: 0.3 + Math.random() * 0.6,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    s.position.copy(dir).multiplyScalar(2000 + Math.random() * 600);
+    const sc = 5 + Math.random() * 20;
+    s.scale.set(sc, sc, 1);
+    s.renderOrder = 4;
+    s.userData = { spin: 0, base: s.material.opacity, phase: Math.random() * Math.PI * 2, spd: 0.4 + Math.random() * 1.6 };
+    sky.add(s); twinkles.push(s);
+  }
+
+  /* --- метеоры --- */
   const meteors = [];
   for (let i = 0; i < 4; i++) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({
       map: streakTex, transparent: true, opacity: 0,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+      blending: THREE.AdditiveBlending, depthWrite: false
     }));
     s.scale.set(30, 0.6, 1);
     scene.add(s);
@@ -1051,8 +1027,7 @@ function initSpace(THREE) {
     const dir = new THREE.Vector3().randomDirection();
     dir.y = Math.abs(dir.y) * 0.7 + 0.25;
     dir.normalize();
-    m.p0.copy(dir).multiplyScalar(320 + Math.random() * 160);
-    m.p0.y += 80;
+    m.p0.copy(dir).multiplyScalar(380 + Math.random() * 180);
     _v.set(-1, -0.55, Math.random() - 0.5).normalize().multiplyScalar(150 + Math.random() * 90);
     m.p1.copy(m.p0).add(_v);
     m.t = -(2 + Math.random() * 8);
@@ -1073,14 +1048,8 @@ function initSpace(THREE) {
     }
   }
 
-  /* --- камера: пролёт через галактику --- */
-  const camA = new THREE.Vector3(0, 85, 210);
-  const camB = new THREE.Vector3(-30, 8, -70);
-  const tgtA = new THREE.Vector3(0, 0, 0);
-  const tgtB = new THREE.Vector3(25, -4, 70);
-  const camBase = new THREE.Vector3(), lookAt = new THREE.Vector3();
-  const smooth = t => t * t * (3 - 2 * t);
-
+  /* --- камера: параллакс от мыши и лёгкий наклон при скролле --- */
+  const look = new THREE.Vector3(0, 0, -1);
   let scrollP = 0;
   function onScroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -1107,17 +1076,16 @@ function initSpace(THREE) {
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.05);
     time += dt;
-    galaxy.rotation.y = time * 0.02;
-    halo.rotation.y = time * 0.006;
-    bgGroup.rotation.y = time * 0.003;
-    nebGroup.children.forEach(s => { s.material.rotation += s.userData.spin * dt; });
+    // медленный дрейф неба вдоль полосы — как суточное вращение Земли
+    sky.setRotationFromAxisAngle(nrm, time * 0.004);
+    spinners.forEach(s => { s.material.rotation += s.userData.spin * dt; });
+    twinkles.forEach(s => {
+      s.material.opacity = s.userData.base * (0.6 + 0.4 * Math.sin(time * s.userData.spd + s.userData.phase));
+    });
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
-    const t = smooth(scrollP);
-    camBase.lerpVectors(camA, camB, t);
-    lookAt.lerpVectors(tgtA, tgtB, t);
-    camera.position.set(camBase.x + mouse.x * 10, camBase.y - mouse.y * 7, camBase.z);
-    camera.lookAt(lookAt);
+    look.set(mouse.x * 0.35, mouse.y * 0.28 + 0.30 - scrollP * 0.42, -1).normalize();
+    camera.lookAt(look);
     updateMeteors(dt);
     renderer.render(scene, camera);
   })();
@@ -1152,7 +1120,6 @@ function initPlanets(THREE) {
       ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
-    // Большой шторм
     const sx = w * 0.68, sy = h * 0.62;
     const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 60);
     sg.addColorStop(0, 'rgba(255,235,250,.95)');
@@ -1162,7 +1129,6 @@ function initPlanets(THREE) {
     ctx.save(); ctx.translate(sx, sy); ctx.scale(1.7, 0.85);
     ctx.beginPath(); ctx.arc(0, 0, 58, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
-    // Полюса темнее
     const pg = ctx.createLinearGradient(0, 0, 0, h);
     pg.addColorStop(0, 'rgba(20,8,50,.55)'); pg.addColorStop(.25, 'rgba(20,8,50,0)');
     pg.addColorStop(.75, 'rgba(20,8,50,0)'); pg.addColorStop(1, 'rgba(20,8,50,.55)');
@@ -1301,4 +1267,3 @@ function initPlanets(THREE) {
 
 </body>
 </html>
-
